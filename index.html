@@ -23,6 +23,10 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10'%3E%3Cpolygon points='11,0 22,5 11,10 0,5' fill='%23c9a227'/%3E%3C/svg%3E") repeat-x}
 .hd h1{font:700 1.8rem/1.2 "Noto Serif",Georgia,serif;margin:0 0 6px;color:#fff}
 .hd p{margin:0;color:#fff;opacity:.92}
+.tabs{display:flex;gap:6px;margin:0 0 18px;padding:6px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:0 2px 10px rgba(23,56,107,.1)}
+.tabs button{flex:1;white-space:nowrap;font:inherit;font-weight:600;border:0;background:transparent;color:var(--mut);padding:10px 12px;border-radius:10px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ac);color:var(--on)}
+section[hidden]{display:none}
 .card{background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--ac);border-radius:14px;padding:16px;margin-bottom:18px;box-shadow:0 2px 10px rgba(23,56,107,.07)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:10px;cursor:pointer}
@@ -47,14 +51,16 @@ textarea{width:100%;min-height:200px;resize:vertical;font:inherit;background:var
 .chip.off::before{content:"✗ ";color:var(--mut)}
 </style></head><body><main>
 <header class="hd"><h1>O‘zbek alifbosi konvertori</h1><p>Eski lotin, yangi lotin va kirill yozuvlari o‘rtasida matn va fayllarni almashtiring.</p><p class="by">Muallif: Nodirbek Qalandarov</p></header>
-
+<nav class="tabs" role="tablist"><button role="tab" data-t="tarjima">Tarjima</button><button role="tab" data-t="matn">Matn konvertori</button><button role="tab" data-t="fayl">Fayl konvertori</button></nav>
+<section id="s-tarjima">
 <div class="card">
 <label>Tarjima: ruscha ⇄ o‘zbekcha</label>
 <div class="row"><select id="td" aria-label="Yo‘nalish"><option value="ru">Ruscha → O‘zbekcha</option><option value="uz">O‘zbekcha → Ruscha</option></select><span class="m" style="margin:0">O‘zbek yozuvi:</span><select id="ts" aria-label="O‘zbek yozuvi"><option value="n" selected>Yangi lotin</option><option value="o">Eski lotin</option><option value="c">Kirill</option></select></div>
 <div class="grid" style="margin-top:10px"><textarea id="ti" placeholder="Tarjima qilinadigan matn..."></textarea><textarea id="tx" readonly placeholder="Tarjima"></textarea></div>
 <div class="row" style="margin-top:10px"><button class="btn p" id="tg">Tarjima qilish</button><button class="btn" id="tc">Nusxalash</button><span class="m" id="tt"></span></div>
 </div>
-
+</section>
+<section id="s-matn" hidden>
 <div class="card">
 <label>Alifbo konvertori</label>
 <div class="row"><select id="fr" aria-label="Qayerdan"><option value="o" selected>Eski lotin</option><option value="n">Yangi lotin</option><option value="c">Kirill</option></select><button class="btn" id="sw" title="Almashtirish">⇄</button><select id="to" aria-label="Qayerga"><option value="o">Eski lotin</option><option value="n" selected>Yangi lotin</option><option value="c">Kirill</option></select></div>
@@ -68,7 +74,8 @@ textarea{width:100%;min-height:200px;resize:vertical;font:inherit;background:var
 </div>
 <div class="row" style="margin-top:10px"><button class="btn p" id="cp">Nusxalash</button><button class="btn" id="cl">Tozalash</button><span class="m" id="st"></span></div>
 </div>
-
+</section>
+<section id="s-fayl" hidden>
 <div class="card">
 <label>Fayl</label><div class="row"><select id="ff" aria-label="Fayl: qayerdan"><option value="o" selected>Eski lotin</option><option value="n">Yangi lotin</option><option value="c">Kirill</option></select><button class="btn" id="fsw" title="Almashtirish">⇄</button><select id="ft" aria-label="Fayl: qayerga"><option value="o">Eski lotin</option><option value="n" selected>Yangi lotin</option><option value="c">Kirill</option></select></div><div class="map" id="fmap"></div>
 <div id="drop" style="margin-top:12px">Faylni shu yerga tashlang yoki tanlash uchun bosing<br><small>.docx .xlsx .pdf .txt .md .csv .srt .html .json</small></div>
@@ -76,6 +83,7 @@ textarea{width:100%;min-height:200px;resize:vertical;font:inherit;background:var
 <input type="file" id="fi" hidden accept=".docx,.xlsx,.pdf,.txt,.md,.csv,.srt,.html,.json">
 <div class="row" style="margin-top:10px"><button class="btn p" id="dl" hidden>Natijani yuklab olish</button><span class="m" id="fs"></span></div><textarea id="fo" readonly hidden style="margin-top:10px;min-height:140px"></textarea>
 </div>
+</section>
 <footer class="ft"><div class="dm"></div><div>Muallif: <b>Nodirbek Qalandarov</b></div><div class="lk"><a href="https://t.me/nodir691" target="_blank" rel="noopener">Telegram: @nodir691</a><a href="https://instagram.com/715nodir" target="_blank" rel="noopener">Instagram: 715nodir</a></div></footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -201,5 +209,10 @@ try{let o;if(d=="ru"){o=await translate(v,"uz");if(/[ЎўҚқҒғҲҳ]/.test(o))
 $("tx").value=o;$("tt").textContent=""}catch(e){$("tt").textContent="Tarjima bo‘lmadi ("+((e&&e.message)||e)+")."}$("tg").disabled=false};
 $("tc").onclick=async()=>{try{await navigator.clipboard.writeText($("tx").value)}catch(e){$("tx").select();document.execCommand("copy")}$("tt").textContent="Nusxalandi"};
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".chip");if(!c)return;const id=c.parentNode.id,k=c.dataset.k;ST[id][k]=ST[id][k]===false;id=="map"?chg():fchg()});
+const TB=[...document.querySelectorAll(".tabs button")];
+function show(n){if(!$("s-"+n))n="tarjima";document.querySelectorAll("section[id^=s-]").forEach(s=>s.hidden=s.id!="s-"+n);TB.forEach(b=>b.setAttribute("aria-selected",b.dataset.t==n))}
+TB.forEach(b=>b.onclick=()=>{show(b.dataset.t);try{location.hash=b.dataset.t}catch(e){}});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
 map("fr","to","map");map("ff","ft","fmap");
 </script></body></html>
