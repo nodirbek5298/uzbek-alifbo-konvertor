@@ -23,9 +23,18 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10'%3E%3Cpolygon points='0,10 7,0 14,10' fill='%23c9a227'/%3E%3Cpolygon points='14,10 21,0 28,10' fill='%23e0527a'/%3E%3C/svg%3E") repeat-x}
 .hd h1{font:700 1.8rem/1.2 "Noto Serif",Georgia,serif;margin:0 0 6px;color:#fff}
 .hd p{margin:0;color:#fff;opacity:.92}
-.tabs{display:flex;gap:6px;margin:0 0 18px;padding:6px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:0 8px 20px rgba(23,56,107,.14)}
-.tabs button{flex:1;white-space:nowrap;font:inherit;font-weight:600;border:0;background:transparent;color:var(--mut);padding:11px 12px;border-radius:13px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ac);color:var(--on);box-shadow:inset 0 -3px 0 var(--co)}
+.tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;isolation:isolate;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 18px;padding:6px;background:var(--card);border:1px solid var(--bd);border-radius:22px;box-shadow:0 10px 28px rgba(23,56,107,.18)}
+@supports (backdrop-filter:blur(8px)){.tabs{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(12px)}}
+.tabs .ind{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:16px;background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 6px 16px rgba(23,56,107,.35);pointer-events:none}
+.tabs.r .ind{transition:transform .32s cubic-bezier(.4,.1,.2,1),width .32s cubic-bezier(.4,.1,.2,1)}
+.tabs .ind::after{content:"";position:absolute;left:50%;bottom:-3px;width:8px;height:8px;margin-left:-4px;background:var(--co);border:2px solid var(--card);border-radius:2px;transform:rotate(45deg)}
+.tabs svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs .s{display:none}
+@media(max-width:560px){.tabs .l{display:none}.tabs .s{display:inline}.tabs button{flex-direction:column;gap:3px;font-size:.78rem;padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){.tabs.r .ind{transition:none}}
+.tabs button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font:inherit;font-weight:600;border:0;background:transparent;color:var(--mut);padding:12px 10px;border-radius:16px;cursor:pointer;transition:color .2s}
+.tabs button:hover{color:var(--tx)}
+.tabs button[aria-selected=true]{color:#fff}
 section[hidden]{display:none}
 .card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px 16px 16px;margin-bottom:18px;box-shadow:0 8px 24px rgba(23,56,107,.09)}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='8'%3E%3Cpolygon points='8,0 16,4 8,8 0,4' fill='%230b7a86'/%3E%3Cpolygon points='24,0 32,4 24,8 16,4' fill='%23e0527a'/%3E%3C/svg%3E") repeat-x}
@@ -52,7 +61,7 @@ textarea{width:100%;min-height:200px;resize:vertical;font:inherit;background:var
 .chip.off::before{content:"✗ ";color:var(--mut)}
 </style></head><body><main>
 <header class="hd"><h1>O‘zbek alifbosi konvertori</h1><p>Eski lotin, yangi lotin va kirill yozuvlari o‘rtasida matn va fayllarni almashtiring.</p><p class="by">Muallif: Nodirbek Qalandarov</p></header>
-<nav class="tabs" role="tablist"><button role="tab" data-t="tarjima">Tarjima</button><button role="tab" data-t="matn">Matn konvertori</button><button role="tab" data-t="fayl">Fayl konvertori</button></nav>
+<nav class="tabs" id="tabs" role="tablist"><i class="ind"></i><button role="tab" data-t="tarjima"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/></svg><span class="l">Tarjima</span><span class="s">Tarjima</span></button><button role="tab" data-t="matn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 9 5l6 14M5.2 14.5h7.6M16 19l2.6-6 2.4 6M16.8 17h3.6"/></svg><span class="l">Matn konvertori</span><span class="s">Matn</span></button><button role="tab" data-t="fayl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span class="l">Fayl konvertori</span><span class="s">Fayl</span></button></nav>
 <section id="s-tarjima">
 <div class="card">
 <label>Tarjima: ruscha ⇄ o‘zbekcha</label>
@@ -212,9 +221,14 @@ $("tx").value=o;$("tt").textContent=""}catch(e){$("tt").textContent="Tarjima bo�
 $("tc").onclick=async()=>{try{await navigator.clipboard.writeText($("tx").value)}catch(e){$("tx").select();document.execCommand("copy")}$("tt").textContent="Nusxalandi"};
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest(".chip");if(!c)return;const id=c.parentNode.id,k=c.dataset.k;ST[id][k]=ST[id][k]===false;id=="map"?chg():fchg()});
 const TB=[...document.querySelectorAll(".tabs button")];
-function show(n){if(!$("s-"+n))n="tarjima";document.querySelectorAll("section[id^=s-]").forEach(s=>s.hidden=s.id!="s-"+n);TB.forEach(b=>b.setAttribute("aria-selected",b.dataset.t==n))}
+const IND=document.querySelector(".tabs .ind");
+function mv(){const a=TB.find(b=>b.getAttribute("aria-selected")=="true");if(a){IND.style.width=a.offsetWidth+"px";IND.style.transform="translateX("+a.offsetLeft+"px)"}}
+function show(n){if(!$("s-"+n))n="tarjima";document.querySelectorAll("section[id^=s-]").forEach(s=>s.hidden=s.id!="s-"+n);TB.forEach(b=>b.setAttribute("aria-selected",b.dataset.t==n));mv()}
 TB.forEach(b=>b.onclick=()=>{show(b.dataset.t);try{location.hash=b.dataset.t}catch(e){}});
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
+window.addEventListener("resize",mv);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mv);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{mv();$("tabs").classList.add("r")}));
 map("fr","to","map");map("ff","ft","fmap");
 </script></body></html>
