@@ -196,13 +196,14 @@ const d=$("drop");d.onclick=()=>$("fi").click();
 d.ondragover=e=>{e.preventDefault();d.classList.add("o")};d.ondragleave=()=>d.classList.remove("o");
 d.ondrop=e=>{e.preventDefault();d.classList.remove("o");if(e.dataTransfer.files[0])file(e.dataTransfer.files[0])};
 $("dl").onclick=()=>{if(!res)return;const b=res.data instanceof Blob?res.data:new Blob([res.data],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=res.name;document.body.appendChild(a);a.click();a.remove()};
+const dec=s=>{const t=document.createElement("textarea");t.innerHTML=s;return t.value};
 async function translate(s,target){
 const sm=typeof claude!="undefined"?await claude.use("sample").catch(()=>null):null;
 if(sm){const r=await sm("Translate the text below from "+(target=="uz"?"Russian to Uzbek. Write the Uzbek in Latin script with o‘ and g‘ (not Cyrillic)":"Uzbek to Russian")+". Output only the translation.\n\n"+s,{cache:false});return r.text.trim()}
 const lp=target=="uz"?"ru|uz":"uz|ru",out=[];
 for(const para of s.split("\n")){if(!para.trim()){out.push("");continue}
 const ch=[];let cur="";for(const sn of para.match(/[^.!?]+[.!?]*\s*/g)||[para]){if((cur+sn).length>450&&cur){ch.push(cur);cur=""}cur+=sn;while(cur.length>450){ch.push(cur.slice(0,450));cur=cur.slice(450)}}if(cur)ch.push(cur);
-let o="";for(const c of ch){const r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(c)+"&langpair="+lp),j=await r.json();if(j.responseStatus!=200)throw new Error(j.responseDetails||"xizmat xatosi");o+=j.responseData.translatedText+" "}
+let o="";for(const c of ch){const r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(c)+"&langpair="+lp),j=await r.json();if(j.responseStatus!=200)throw new Error(j.responseDetails||"xizmat xatosi");o+=dec(j.responseData.translatedText)+" "}
 out.push(o.trim())}
 return out.join("\n")}
 $("tg").onclick=async()=>{const v=$("ti").value.trim();if(!v)return;const d=$("td").value,u=$("ts").value;$("tg").disabled=true;$("tt").textContent="Tarjima qilinmoqda...";
